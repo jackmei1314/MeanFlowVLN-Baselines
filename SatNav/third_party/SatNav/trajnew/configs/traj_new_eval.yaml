@@ -1,0 +1,74 @@
+# Evaluation configuration for the RemoteUAV `traj_new` dataset.
+#
+#   CUDA_VISIBLE_DEVICES="" python trajnew/scripts/evaluate.py --split val_unseen
+#
+# Metrics follow MeanflowVLN's `SimulatorBatchMap._eval_item` exactly
+# (see trajnew/measures.py for the single implementation).
+
+ENVIRONMENT:
+  # Step budget for the 7-action planner (teacher7 mean 43.4, max 87 outside the
+  # 7 bbox-degenerate episodes); 120 is the agreed budget for the SwiftVLN runs.
+  MAX_EPISODE_STEPS: 120
+
+SIMULATOR:
+  TYPE: trajnew
+  CLASS: trajnew.simulator.TrajNewSimulator
+  VIEW_SIZE: 224
+  FORWARD_STEP_SIZE: 10  # metres, discrete MOVE_FORWARD
+  TURN_ANGLE: 15         # degrees, discrete TURN_LEFT/RIGHT
+  MIN_ALTITUDE: 10       # metres
+  MAX_ALTITUDE: 650      # metres
+  ALTITUDE_STEP: 50      # metres, discrete MOVE_ALTITUDE_UP/DOWN (coarse)
+  FORWARD_STEP_SIZE_LARGE: 50   # metres, MOVE_FORWARD_LARGE (7-action space)
+  ALTITUDE_STEP_SMALL: 10       # metres of footprint edge, MOVE_ALTITUDE_*_SMALL
+  MAP_CACHE_SIZE: 4
+  HFOV: 90
+  RGB_SENSOR:
+    WIDTH: 224
+    HEIGHT: 224
+
+TASK:
+  CLASS: trajnew.task.TrajNewTask
+  TYPE: TrajNew
+  # Inscribed-circle IoU threshold for success (MeanflowVLN: 0.6).
+  IOU_THRESHOLD: 0.6
+  # MeanflowVLN ends by IoU, not by STOP; keep false for parity.
+  REQUIRE_STOP: false
+  # Unused by the traj_new measures but still expected by VLNTask.
+  SUCCESS_DISTANCE: 10.0
+  POSSIBLE_ACTIONS:
+    - STOP
+    - MOVE_FORWARD
+    - TURN_LEFT
+    - TURN_RIGHT
+    - MOVE_FORWARD_LARGE
+    - MOVE_ALTITUDE_UP_SMALL
+    - MOVE_ALTITUDE_DOWN_SMALL
+  MEASUREMENTS:
+    - IOU
+    - DISTANCE_TO_GOAL
+    - SUCCESS
+    - SR
+    - ORACLE_SUCCESS
+    - ORACLE_SR
+    - SPL
+    - SPL_PERCENT
+    - GP
+    - ORACLE_GP
+    - PATH_LENGTH
+    - GT_LENGTH
+    - GT_NET_LENGTH
+
+DATASET:
+  TYPE: TrajNew
+  # Optional plug-in point in satnav/core/env.py (default remains SatNavDataset).
+  CLASS: trajnew.dataset.TrajNewDataset
+  SPLIT: val_unseen
+  ANNO_DIR: ../../datasets/annotations/traj
+  SCENES_DIR: ../../datasets/train_images
+  LIMIT: null
+
+POLICY:
+  TYPE: goal_follower
+  MODE: continuous
+  FORWARD_GAIN: 1.0

@@ -1,0 +1,160 @@
+{
+  "note": "Golden values computed with MeanflowVLN's own reference code: MeanflowVLN.env_mapdataset.SimulatorBatchMap._eval_item(gt_path, gt_corners, path, corners, progress, 0.6) with progress_i = MeanflowVLN.utils.compute_iou.compute_inscribed_circle_iou(corner_i, gt_corners[-1]). Any SatNav trajnew metric implementation must reproduce these numbers exactly.",
+  "split": "val_unseen",
+  "index": 0,
+  "map_name": "2619",
+  "route_index": "0_0",
+  "steps": 4,
+  "cases": [
+    {
+      "name": "A_path_equals_gt",
+      "construction": "path corners = gt_path_corners (all 4)",
+      "expected": {
+        "trajectory_lengths": 206.88,
+        "iou": 1.0,
+        "gp": 206.4549,
+        "oracle_gp": 206.4549,
+        "success": 1.0,
+        "oracle_success": 1.0,
+        "gt_length": 206.88,
+        "spl": 0.9979
+      }
+    },
+    {
+      "name": "B_last_corner_shifted_40pct_edge_east",
+      "construction": "path corners = gt, but last quad translated by +0.4*edge_deg in longitude",
+      "expected": {
+        "trajectory_lengths": 218.7091,
+        "iou": 0.3363,
+        "gp": 160.8555,
+        "oracle_gp": 160.8555,
+        "success": 0.0,
+        "oracle_success": 0.0,
+        "gt_length": 206.88,
+        "spl": 0.0
+      }
+    },
+    {
+      "name": "C_stop_at_gt1",
+      "construction": "path corners = gt_path_corners[:2]",
+      "expected": {
+        "trajectory_lengths": 80.2575,
+        "iou": 0.0002,
+        "gp": 79.9151,
+        "oracle_gp": 79.9151,
+        "success": 0.0,
+        "oracle_success": 0.0,
+        "gt_length": 206.88,
+        "spl": 0.0
+      }
+    },
+    {
+      "name": "D_stop_at_gt2",
+      "construction": "path corners = gt_path_corners[:3]",
+      "expected": {
+        "trajectory_lengths": 143.5792,
+        "iou": 0.2201,
+        "gp": 143.154,
+        "oracle_gp": 143.154,
+        "success": 0.0,
+        "oracle_success": 0.0,
+        "gt_length": 206.88,
+        "spl": 0.0
+      }
+    }
+  ],
+  "gt_path_corners": [
+    [
+      [
+        46.54670107341361,
+        30.751130140815853
+      ],
+      [
+        46.54726540229103,
+        30.75242801333735
+      ],
+      [
+        46.545964031460855,
+        30.75299386331687
+      ],
+      [
+        46.54539970258343,
+        30.751695990795373
+      ]
+    ],
+    [
+      [
+        46.54777207930385,
+        30.752402257968104
+      ],
+      [
+        46.547539769677535,
+        30.751159433443735
+      ],
+      [
+        46.546296945153166,
+        30.751391743070055
+      ],
+      [
+        46.54652925477948,
+        30.752634567594423
+      ]
+    ],
+    [
+      [
+        46.54822965145005,
+        30.75231668675925
+      ],
+      [
+        46.54810122868823,
+        30.751180097770174
+      ],
+      [
+        46.54696463969915,
+        30.751308520532
+      ],
+      [
+        46.54709306246097,
+        30.752445109521076
+      ]
+    ],
+    [
+      [
+        46.54878409779812,
+        30.751395829813667
+      ],
+      [
+        46.54853631021202,
+        30.75238965153953
+      ],
+      [
+        46.54754433917838,
+        30.75214232538283
+      ],
+      [
+        46.54779212676447,
+        30.751148503656967
+      ]
+    ]
+  ],
+  "gt_net_length": 206.4549,
+  "episode": {
+    "gps_botm_left": [
+      46.541732419507554,
+      30.748357163261232
+    ],
+    "gps_top_right": [
+      46.55098051966202,
+      30.761762389869492
+    ],
+    "lat_ratio": 3.347122748629337e-06,
+    "lng_ratio": 3.347122748629337e-06,
+    "angle": 337,
+    "des_distance": 206,
+    "des_altitude": 114,
+    "des_object_name": "Truck",
+    "map_name": "2619",
+    "route_index": "0_0",
+    "altitude_m": 157.5176
+  }
+}

@@ -1,0 +1,28 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.log
+*.out
+.DS_Store
+
+# Weights & large binaries (hosted on Hugging Face: Jackmei1314/MeanFlowVLN-Baselines)
+weights/
+TravelUAV/model_zoo/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+*.npy
+*.npz
+*.h5
+*.hdf5
+
+# Runtime outputs & caches
+logs*/
+*/logs*/
+*/_esr_eval/
+*/difficulty_results/
+*/runs/
+*/checkpoints/
+tmp_teacher_*
